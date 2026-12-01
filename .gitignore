@@ -5,6 +5,7 @@ subconverter
 generate.ini
 gistconf.ini
 output*
+out-clash.tmp
 prefetched_subscriptions
 node_modules
 sing-box-subscribe

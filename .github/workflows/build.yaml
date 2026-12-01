@@ -8,23 +8,23 @@ on:
       - main
 
 jobs:
-  build: 
+  build:
     environment: build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
+        with:
+          node-version: 24
       - run: npm install -g @bitwarden/cli@2025.12.0
 
       - uses: pnpm/action-setup@v4
         with:
           run_install: true
-      - name: Install the latest version of uv
-        uses: astral-sh/setup-uv@v6
-        with:
-          version: "latest"
-      - name: convert
-        run: ./main.sh
+      - name: Test
+        run: pnpm test
+      - name: Convert and publish Clash configuration
+        run: pnpm run convert
         env:
           GIST_TOKEN: ${{ secrets.GIST_TOKEN }}
           SUBCONVERTER_VERSION: ${{ vars.SUBCONVERTER_VERSION }}

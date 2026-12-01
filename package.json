@@ -2,8 +2,8 @@
   "name": "ssubconverter",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
   "scripts": {
+    "convert": "node main.mjs",
     "test": "node --test"
   },
   "keywords": [],

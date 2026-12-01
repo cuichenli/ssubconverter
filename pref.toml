@@ -48,9 +48,6 @@ clash_rule_base = "base/all_base.tpl"
 # Surge config base used by the generator, supports local files/URL
 surge_rule_base = "base/all_base.tpl"
 
-# Surfboard config base used by the generator, supports local files/URL
-surfboard_rule_base = "base/all_base.tpl"
-
 # Mellow config base used by the generator, supports local files/URL
 mellow_rule_base = "base/all_base.tpl"
 
@@ -276,10 +273,6 @@ target = "/sub?target=quanx"
 [[aliases]]
 uri = "/mellow"
 target = "/sub?target=mellow"
-
-[[aliases]]
-uri = "/surfboard"
-target = "/sub?target=surfboard"
 
 [[aliases]]
 uri = "/loon"
