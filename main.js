@@ -4,6 +4,7 @@ import * as yaml from "js-yaml"
 import "fs"
 import { readFileSync } from "fs"
 import { cleanInvalidHysteriaProxies } from "./cleanup.mjs"
+import { main as applyGeminiManual } from "./gemini-manual.mjs"
 
 const file = yaml.load(readFileSync("./output.yaml", "utf8"))
 
@@ -59,9 +60,11 @@ if (removedProxyCount > 0) {
     console.log(`Removed ${removedProxyCount} invalid Hysteria proxy(s)`)
 }
 
+const finalFile = applyGeminiManual(cleanedFile)
+
 updateGist(process.env.GIST_ID, {
     files: {
-        "clash": yaml.dump(cleanedFile),
+        "clash": yaml.dump(finalFile),
     }, 
     description: "",
     token: process.env.GIST_TOKEN }).then(res => {
@@ -69,3 +72,4 @@ updateGist(process.env.GIST_ID, {
     }).catch(err => {
         console.error("Error updating gist:", err.message);
     });
+
